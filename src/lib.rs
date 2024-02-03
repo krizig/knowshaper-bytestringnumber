@@ -1,10 +1,20 @@
 
+
+
 #[derive(Clone, Debug)]
 pub struct ByteStringNumber(Vec<u8>);
 
 impl ByteStringNumber {
     pub fn from_unchecked(vec: Vec<u8>) -> Self {
         Self(vec)
+    }
+
+    pub fn zero() -> Self {
+        ByteStringNumber(vec!(48u8))
+    }
+
+    pub fn one() -> Self {
+        ByteStringNumber(vec!(49u8))
     }
 }
 
