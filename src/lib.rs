@@ -1,7 +1,7 @@
 
 
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, PartialEq, Eq)]
 pub struct ByteStringNumber(Vec<u8>);
 
 impl ByteStringNumber {
@@ -24,5 +24,5 @@ impl AsRef<[u8]> for ByteStringNumber {
     }
 }
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, PartialEq, Eq)]
 pub struct ByteStringNumberVClock(pub ByteStringNumber);
