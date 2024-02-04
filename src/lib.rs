@@ -1,6 +1,7 @@
 use rkyv::{Archive, Deserialize, Serialize};
 
 #[derive(Archive, Deserialize, Serialize, Debug, PartialEq, Eq, Clone)]
+#[archive(compare(PartialEq), check_bytes)]
 pub struct ByteStringNumber(Vec<u8>);
 
 impl ByteStringNumber {
@@ -24,4 +25,5 @@ impl AsRef<[u8]> for ByteStringNumber {
 }
 
 #[derive(Archive, Deserialize, Serialize, Debug, PartialEq, Eq, Clone)]
+#[archive(compare(PartialEq), check_bytes)]
 pub struct ByteStringNumberVClock(pub ByteStringNumber);
