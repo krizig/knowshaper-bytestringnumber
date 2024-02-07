@@ -1,3 +1,5 @@
+use std::num::ParseIntError;
+
 use rkyv::{Archive, Deserialize, Serialize};
 
 #[derive(Archive, Deserialize, Serialize, Debug, PartialEq, Eq, Clone)]
@@ -10,17 +12,26 @@ impl ByteStringNumber {
     }
 
     pub fn zero() -> Self {
-        ByteStringNumber(vec!(48u8))
+        ByteStringNumber(vec![48u8])
     }
 
     pub fn one() -> Self {
-        ByteStringNumber(vec!(49u8))
+        ByteStringNumber(vec![49u8])
     }
 }
 
 impl AsRef<[u8]> for ByteStringNumber {
     fn as_ref(&self) -> &[u8] {
         &self.0
+    }
+}
+
+impl TryFrom<ByteStringNumber> for u64 {
+    type Error = ParseIntError;
+
+    fn try_from(value: ByteStringNumber) -> Result<Self, Self::Error> {
+        let num_string = String::from_utf8_lossy(&value.0);
+        num_string.parse::<Self>()
     }
 }
 
