@@ -35,6 +35,22 @@ impl TryFrom<ByteStringNumber> for u64 {
     }
 }
 
+impl TryFrom<&ByteStringNumber> for u64 {
+    type Error = ParseIntError;
+
+    fn try_from(value: &ByteStringNumber) -> Result<Self, Self::Error> {
+        let num_string = String::from_utf8_lossy(&value.0);
+        num_string.parse::<Self>()
+    }
+}
+
+impl From<u64> for ByteStringNumber {
+    fn from(value: u64) -> Self {
+        let s = format!("{}", value);
+        ByteStringNumber::from_unchecked(s.as_bytes().to_vec())
+    }
+}
+
 #[derive(Archive, Deserialize, Serialize, Debug, PartialEq, Eq, Clone)]
 #[archive(compare(PartialEq), check_bytes)]
 pub struct ByteStringNumberVClock(pub ByteStringNumber);
