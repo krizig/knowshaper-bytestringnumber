@@ -4,7 +4,7 @@ use encoded_num::{EncodedBigUInt, EncodedNumError};
 use rkyv::{Archive, Deserialize, Serialize};
 
 #[derive(Archive, Deserialize, Serialize, Debug, PartialEq, Eq, Clone)]
-#[archive(compare(PartialEq), check_bytes)]
+#[rkyv(compare(PartialEq), derive(Debug))]
 pub struct ByteStringNumber(Vec<u8>);
 
 impl ByteStringNumber {
@@ -80,5 +80,5 @@ impl TryFrom<EncodedBigUInt> for ByteStringNumber {
 }
 
 #[derive(Archive, Deserialize, Serialize, Debug, PartialEq, Eq, Clone)]
-#[archive(compare(PartialEq), check_bytes)]
+#[rkyv(compare(PartialEq), derive(Debug))]
 pub struct ByteStringNumberVClock(pub ByteStringNumber);

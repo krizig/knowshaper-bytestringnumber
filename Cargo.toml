@@ -1,10 +1,10 @@
 [package]
 name = "knowshaper-bytestringnumber"
-version = "0.1.10"
+version = "0.1.11"
 edition = "2021"
 
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
 
 [dependencies]
-rkyv = { version = "0.7", features = ["validation"] }
+rkyv = { version = "0.8.8" }
 encoded-num = { git = "ssh://git@github.com/krizig/encoded-num.git" }
